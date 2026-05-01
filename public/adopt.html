@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt - Pet Adoption Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Pet Adoption Center</h1>
+    </header>
+
+    <div class="container" id="app">
+        <a href="javascript:history.back()" class="back-btn">&larr; Back</a>
+        
+        <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+            <h2 class="title" style="margin-bottom: 1rem; font-size: 2rem;">Adopt a <span id="breedName">Pet</span></h2>
+            <p class="subtitle" style="margin-bottom: 2rem;">Fill out the form below to complete your adoption request.</p>
+            
+            <form id="adoptForm">
+                <input type="hidden" name="breed_id" id="breedId">
+                
+                <div class="form-group">
+                    <label>Your Full Name *</label>
+                    <input type="text" name="adopter_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Full Address *</label>
+                    <textarea name="address" rows="3" required></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn" class="btn" style="width: 100%; margin-top: 1rem;">Complete Adoption</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Pet Adoption Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Portal</h1>
+    </header>
+
+    <div class="container" id="app">
+        <a href="index.html" class="back-btn">&larr; Back to Public Site</a>
+        
+        <!-- Login View -->
+        <div id="loginView" class="hidden">
+            <div class="glass-card" style="max-width: 400px; margin: 2rem auto;">
+                <h2 class="title" style="margin-bottom: 0.5rem;">Admin Login</h2>
+                <p class="subtitle" style="margin-bottom: 1.5rem;">Access the management dashboard</p>
+                
+                <div id="errorMsg" class="hidden" style="color: #ef4444; margin-bottom: 1rem; background: rgba(254, 226, 226, 0.5); padding: 0.5rem; border-radius: 5px;"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Login</button>
+                </form>
+                
+                <div class="mt-4 text-center" style="font-size: 0.85rem; color: #4b5563;">
+                    <p>Default: admin / admin123</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 class="title" style="margin-bottom: 0;">Dashboard Overview</h2>
+                <button id="logoutBtn" class="btn" style="background: rgba(255,255,255,0.5); color: var(--text-color);">Logout</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-value" id="totalAdoptions">0</div>
+                    <div class="stat-label">Total Adoptions</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value" id="totalBreeds">0</div>
+                    <div class="stat-label">Available Breeds</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-value" id="totalCategories">0</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+            
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Recent Adoptions</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pet Type</th>
+                                <th>Breed</th>
+                                <th>Adopter Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adoptionsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
